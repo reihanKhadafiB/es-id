@@ -1,13 +1,20 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
+import { Form, Head, Link } from '@inertiajs/vue3';
 import InputError from '@/components/InputError.vue';
 import TextLink from '@/components/TextLink.vue';
 import { Spinner } from '@/components/ui/spinner';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
 
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { Passkeys } from '@laravel/passkeys';
+
+// When the login page is mounted (e.g. after logout), clear the browser
+// history stack so the Android/PWA back button exits the app instead of
+// navigating back to a protected page like the dashboard.
+onMounted(() => {
+    history.replaceState(null, '', window.location.href);
+});
 
 defineOptions({
     layout: {
@@ -101,14 +108,14 @@ const loginWithPasskey = async () => {
             <InputError :message="errors.password" class="ml-1" />
 
             <div class="mt-1 flex justify-end">
-                <TextLink
+                <Link
                     v-if="canResetPassword"
                     :href="request()"
-                    class="text-xs font-semibold text-blue-600 hover:text-blue-800"
+                    class="text-xs font-semibold text-blue-600 hover:text-blue-800 underline-offset-4 hover:underline"
                     :tabindex="5"
                 >
                     Lupa kata sandi?
-                </TextLink>
+                </Link>
             </div>
         </div>
 

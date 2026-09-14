@@ -1,10 +1,6 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
+import { Form, Head, Link } from '@inertiajs/vue3';
 import InputError from '@/components/InputError.vue';
-import TextLink from '@/components/TextLink.vue';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { login } from '@/routes';
 import { email } from '@/routes/password';
@@ -47,20 +43,21 @@ defineProps<{
             </div>
 
             <div class="my-6 flex items-center justify-start">
-                <Button
-                    class="w-full"
+                <button
+                    type="submit"
+                    class="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-blue-500 font-bold text-white shadow-lg shadow-blue-500/30 transition-all hover:from-blue-700 hover:to-blue-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
                     :disabled="processing"
                     data-test="email-password-reset-link-button"
                 >
-                    <Spinner v-if="processing" />
-                    Email password reset link
-                </Button>
+                    <Spinner v-if="processing" class="h-5 w-5 text-white" />
+                    <span v-else>Kirim Link Reset Password</span>
+                </button>
             </div>
         </Form>
 
-        <div class="text-muted-foreground space-x-1 text-center text-sm">
-            <span>Or, return to</span>
-            <TextLink :href="login()">log in</TextLink>
+        <div class="space-x-1 text-center text-sm text-gray-500">
+            <span>Atau, kembali ke</span>
+            <Link :href="login()" class="font-semibold text-blue-600 hover:text-blue-800 underline underline-offset-4">halaman login</Link>
         </div>
     </div>
 </template>
