@@ -57,7 +57,11 @@ defineProps<{
 
         <div class="space-x-1 text-center text-sm text-gray-500">
             <span>Atau, kembali ke</span>
-            <Link :href="login()" class="font-semibold text-blue-600 hover:text-blue-800 underline underline-offset-4">halaman login</Link>
+            <Link
+                :href="login()"
+                class="font-semibold text-blue-600 underline underline-offset-4 hover:text-blue-800"
+                >halaman login</Link
+            >
         </div>
     </div>
 </template>

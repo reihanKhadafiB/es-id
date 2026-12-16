@@ -35,49 +35,49 @@ ES.ID is a web application for managing the day-to-day operations of an ice-sell
 
 1. Clone the repository and enter the project directory:
 
-   ```bash
-   git clone <repository-url>
-   cd es-id
-   ```
+    ```bash
+    git clone <repository-url>
+    cd es-id
+    ```
 
 2. Install PHP and JavaScript dependencies:
 
-   ```bash
-   composer install
-   npm install
-   ```
+    ```bash
+    composer install
+    npm install
+    ```
 
 3. Create your local environment file and application key:
 
-   ```bash
-   cp .env.example .env
-   php artisan key:generate
-   ```
+    ```bash
+    cp .env.example .env
+    php artisan key:generate
+    ```
 
 4. Configure the database in `.env`. To use PostgreSQL, set the connection and credentials, for example:
 
-   ```dotenv
-   DB_CONNECTION=pgsql
-   DB_HOST=127.0.0.1
-   DB_PORT=5432
-   DB_DATABASE=es_id
-   DB_USERNAME=postgres
-   DB_PASSWORD=your-password
-   ```
+    ```dotenv
+    DB_CONNECTION=pgsql
+    DB_HOST=127.0.0.1
+    DB_PORT=5432
+    DB_DATABASE=es_id
+    DB_USERNAME=postgres
+    DB_PASSWORD=your-password
+    ```
 
-   Create the database before continuing, then run the migrations:
+    Create the database before continuing, then run the migrations:
 
-   ```bash
-   php artisan migrate
-   ```
+    ```bash
+    php artisan migrate
+    ```
 
 5. Start the application and frontend development server:
 
-   ```bash
-   npm run serve
-   ```
+    ```bash
+    npm run serve
+    ```
 
-   Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser. Alternatively, run `php artisan serve` and `npm run dev` in separate terminals.
+    Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser. Alternatively, run `php artisan serve` and `npm run dev` in separate terminals.
 
 ## Useful Commands
 
