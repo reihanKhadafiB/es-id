@@ -1,110 +1,111 @@
-# ES.ID - Mobile Banking Web Application
+# ES.ID
 
-ES.ID adalah aplikasi web dengan desain _mobile-banking_ premium yang berfokus pada manajemen keuangan, transaksi, dan keamanan tingkat tinggi. Dibangun menggunakan teknologi terkini, aplikasi ini menawarkan pengalaman pengguna yang responsif (_seamless_), cepat, dan aman, termasuk dukungan penuh untuk autentikasi tanpa kata sandi (_Passkeys / Biometrik_).
+ES.ID is a web application for managing the day-to-day operations of an ice-selling business. It brings product and category management, point-of-sale transactions, expense tracking, and business reports together in one workspace.
 
-## 🚀 Fitur Utama
+## Features
 
-- **Autentikasi Modern:** Login sangat aman menggunakan Passkeys (Face ID / Touch ID / Sidik Jari) via `laravel/passkeys` yang terintegrasi dengan Fortify.
-- **Desain Premium:** Antarmuka responsif bergaya M-Banking dengan efek visual premium menggunakan Tailwind CSS dan komponen Reka UI.
-- **Manajemen Keuangan:** Lacak transaksi harian, pengeluaran, dan statistik pendapatan dengan dasbor yang intuitif.
-- **Single Page Application (SPA):** Navigasi super cepat tanpa _reload_ halaman menggunakan Inertia.js v3.
-- **Kustomisasi Cerdas:** Pengaturan profil, ubah kata sandi, hingga penanganan status _error_ khusus (404, 500, dll.) yang disesuaikan dengan tema aplikasi.
-- **Laporan & Ekspor:** Fitur ekspor laporan data keuangan yang efisien.
+- **Operations dashboard** — review today's completed transaction count, revenue, and recorded expenses.
+- **Product catalog** — organize products by category, update prices, and enable or disable products for sale.
+- **Point of sale** — create transactions with product line items and accept cash or QRIS payments.
+- **Transaction history** — browse transactions by month, review line items, void transactions, and export transaction data.
+- **Expense tracking** — record and remove business expenses with a description, amount, and date.
+- **Business reports** — view daily, weekly, and monthly revenue, expenses, net profit, transaction totals, and product breakdowns; export report data.
+- **Account settings** — manage profile and password settings. The application uses phone-number-based accounts and includes passkey support.
 
-## 🛠️ Spesifikasi & Tech Stack
+## Technology
 
-Proyek ini dikembangkan dengan kerangka kerja dan pustaka modern:
+- [Laravel 13](https://laravel.com/) and PHP 8.3+
+- [Vue 3](https://vuejs.org/) with [Inertia.js 3](https://inertiajs.com/)
+- [Tailwind CSS 4](https://tailwindcss.com/) and Reka UI
+- [Laravel Fortify](https://laravel.com/docs/fortify) and Laravel Passkeys
+- [Laravel Wayfinder](https://github.com/laravel/wayfinder) for typed route helpers
+- [FastExcel](https://github.com/rap2hpoutre/fast-excel) for spreadsheet exports
+- Pest for automated tests
 
-- **Backend:** Laravel 13 (PHP 8.3+)
-- **Frontend:** Vue 3 (Composition API), Inertia.js v3
-- **Styling & UI:** Tailwind CSS v3/v4, Reka UI, Lucide Icons
-- **Autentikasi & Keamanan:** Laravel Fortify & Laravel Passkeys
-- **Pengujian (Testing):** Pest PHP & Larastan
-- **Code Quality:** Laravel Pint (Linter) & PHPStan (Static Analysis)
-- **Tooling:** Vite, Wayfinder (Auto-generated Laravel Routes for frontend)
+## Requirements
 
-## 📦 Persyaratan Sistem (Prerequisites)
+- PHP 8.3 or later with the extensions required by Laravel
+- Composer 2
+- Node.js and npm
+- A database connection supported by Laravel
 
-Pastikan sistem operasi lokal Anda telah memenuhi persyaratan perangkat lunak berikut:
+> **Database note:** SQLite is the default connection in `.env.example`. The report aggregation query uses PostgreSQL's `DATE_TRUNC` function, so the reports page requires PostgreSQL unless that query is adapted for another database driver.
 
-- PHP >= 8.3
-- Composer >= 2.0
-- Node.js >= 20.x beserta `npm`
-- SQLite (Secara _default_) atau MySQL / PostgreSQL
+## Getting Started
 
-## 🔧 Panduan Instalasi
+1. Clone the repository and enter the project directory:
 
-Ikuti langkah-langkah di bawah ini untuk mempersiapkan proyek ini di lingkungan pengembangan (_development_) lokal Anda:
+   ```bash
+   git clone <repository-url>
+   cd es-id
+   ```
 
-1. **Kloning Repositori**
+2. Install PHP and JavaScript dependencies:
 
-    ```bash
-    git clone <URL_REPOSITORY_ANDA>
-    cd es-id
-    ```
+   ```bash
+   composer install
+   npm install
+   ```
 
-2. **Instalasi Dependensi PHP & JavaScript**
+3. Create your local environment file and application key:
 
-    ```bash
-    composer install
-    npm install
-    ```
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-3. **Pengaturan Environment (Konfigurasi Aplikasi)**
-   Salin _file_ `.env.example` menjadi `.env`, lalu hasilkan _application key_ untuk enkripsi:
+4. Configure the database in `.env`. To use PostgreSQL, set the connection and credentials, for example:
 
-    ```bash
-    cp .env.example .env
-    php artisan key:generate
-    ```
+   ```dotenv
+   DB_CONNECTION=pgsql
+   DB_HOST=127.0.0.1
+   DB_PORT=5432
+   DB_DATABASE=es_id
+   DB_USERNAME=postgres
+   DB_PASSWORD=your-password
+   ```
 
-4. **Konfigurasi Database**
-   Secara _default_, proyek ini menggunakan SQLite. Buat _file_ databasenya secara manual lalu jalankan _migration_:
-    ```bash
-    touch database/database.sqlite
-    php artisan migrate --seed
-    ```
+   Create the database before continuing, then run the migrations:
 
-## 🚀 Cara Menjalankan Aplikasi
+   ```bash
+   php artisan migrate
+   ```
 
-Untuk menjalankan aplikasi secara lokal dalam mode pengembangan, Laravel telah menyediakan skrip _concurrent_ praktis. Cukup jalankan perintah berikut di dalam terminal Anda:
+5. Start the application and frontend development server:
 
-```bash
-npm run serve
-```
+   ```bash
+   npm run serve
+   ```
 
-_(Perintah ini akan secara otomatis menjalankan peladen backend `php artisan serve` dan proses kompilasi frontend `npm run dev` secara bersamaan)_
+   Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser. Alternatively, run `php artisan serve` and `npm run dev` in separate terminals.
 
-Sebagai alternatif, Anda juga bisa menjalankannya di dua jendela terminal secara terpisah:
-
-```bash
-# Terminal 1 (Backend Laravel)
-php artisan serve
-
-# Terminal 2 (Kompilasi Frontend Vite/Vue)
-npm run dev
-```
-
-Buka peramban (_browser_) Anda dan akses aplikasi di: **[http://127.0.0.1:8000](http://127.0.0.1:8000)**
-
-## 🧪 Pengujian Otomatis (Testing)
-
-Aplikasi ini menggunakan Pest untuk pengujian struktural. Untuk menjalankan seluruh rangkaian _unit test_ dan _feature test_, jalankan perintah berikut:
+## Useful Commands
 
 ```bash
-npm run test
-# -- Atau --
+# Run the test suite
 php artisan test
+
+# Build frontend assets for production
+npm run build
+
+# Run frontend checks
+npm run check
+npm run types:check
+
+# Format PHP code
+composer run lint
 ```
 
-Untuk memeriksa standar pengodean (_code style_) menggunakan Laravel Pint:
+## Project Structure
 
-```bash
-npm run lint:check
-# Jika ingin memperbaiki format otomatis:
-npm run lint
+```text
+app/Http/Controllers/   Application controllers
+app/Models/             Eloquent models
+database/migrations/    Database schema
+resources/js/pages/     Inertia Vue pages
+routes/                 Web and settings routes
 ```
 
-## 📝 Lisensi
+## License
 
-Proyek ini dilisensikan di bawah [MIT License](https://opensource.org/licenses/MIT).
+This project is distributed under the MIT License. See [LICENSE](LICENSE) if a license file is present in the repository.
